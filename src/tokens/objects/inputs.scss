@@ -1,0 +1,44 @@
+@import '../tools/index.scss';
+
+input {
+        &[type='radio'],
+        &[type='radio']:checked {
+                @include apply-border($color: $mac-color-border-dark);
+        }
+}
+
+input:is([type='text'], [type='password'], [type='email'], [type='number'], [type='tel'], [type='date']):not(.quantity-counter__input) {
+        height: 48px;
+        padding: $mac-spacing-nano3 $mac-spacing-nano4;
+        border-radius: $mac-radius-med;
+        @include apply-border($color: $mac-color-border-dark);
+        margin-bottom: 0;
+
+        &.error {
+                border-color: $mac-color-border-error;
+        }
+}
+
+.using-keyboard {
+
+        [type='text'],
+        [type='password'],
+        [type='email'],
+        [type='number'],
+        [type='tel'],
+        [type='date'] {
+                &:focus {
+                        @include box-shadow-style($force-style: true);
+                        @include focus-style-keyboard;
+                }
+        }
+
+        [type='checkbox'],
+        [type='radio'] {
+                &:focus~.form-check-label:before {
+                        @include box-shadow-style($force-style: true);
+                        @include focus-style-keyboard;
+                }
+        }
+}
+

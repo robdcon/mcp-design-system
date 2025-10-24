@@ -1,0 +1,12 @@
+.information-box a,
+.underlined-link {
+        text-decoration: underline;
+        padding: 0.25em;
+        margin: -0.25em;
+    
+        &:hover {
+            text-decoration: none;
+            background-color: $mac-color-bg-5;  
+            color: $mac-color-fg-primary;
+        }
+}

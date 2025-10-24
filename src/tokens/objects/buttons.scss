@@ -1,0 +1,67 @@
+@import '../settings/index.scss';
+@import '../tools/mixins.scss';
+
+/* Buttons */
+.btn {
+	font-family: $mac-fontfamily-bold;
+	font-weight: $mac-fontweight-btn;
+	font-size: $mac-fontsize-btn;
+	line-height: $mac-lineheight-btn;
+	color: $mac-color-fg-primary;
+	text-decoration: none !important;
+	text-align: center;
+	border-radius: $mac-radius-min !important;
+	display: inline-flex !important;
+	padding: $mac-spacing-nano4 $mac-spacing-min4;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	transition: all 0.3s;
+
+	&:hover,
+	&:focus {
+		background-color: $mac-color-bg-invert-3;
+		color: $mac-color-fg-invert;
+		border: $mac-border-secondary solid $mac-color-bg-invert-3;
+	}
+
+	&:disabled:not(.ignore-disabled-styles) {
+		background-color: $mac-color-bg-2;
+		color: $mac-color-fg-tertiary;
+		border: $mac-border-secondary solid var(--mac-color-bg-2) !important;
+		cursor: not-allowed;
+	}
+
+	&--full-width {
+		width: 100%;
+	}
+}
+
+.btn-primary {
+	background-color: $mac-color-bg-accent;
+	border: $mac-border-secondary solid $mac-color-bg-accent;
+
+	&:disabled {
+		background-color: $mac-color-bg-2;
+		color: $mac-color-fg-tertiary;
+		border: $mac-border-secondary solid $mac-color-bg-2;
+	}
+}
+
+.btn-secondary {
+	border: $mac-border-secondary solid $mac-color-border-darkest !important;
+	background-color: $mac-color-bg-1;
+}
+
+button.disabled,
+.button[disabled],
+.button.disabled.primary,
+.button[disabled].primary,
+.button.disabled.secondary,
+.button[disabled].secondary {
+	background-color: $mac-color-bg-2!important;
+	border: 0;
+	color: $mac-color-fg-tertiary !important;
+	opacity: 1 !important;
+	cursor: not-allowed;
+}
