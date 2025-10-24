@@ -1,0 +1,87 @@
+@echo off
+REM Macmillan Design System MCP Server - Test Script (Windows)
+REM This script demonstrates all available endpoints and their usage
+
+echo 🧪 Testing Macmillan Design System MCP Server
+echo =============================================
+echo.
+
+REM Build the server first
+echo 📦 Building server...
+call npm run build >nul 2>&1
+if %errorlevel% neq 0 (
+    echo ❌ Build failed
+    exit /b 1
+)
+echo ✅ Build successful
+echo.
+
+REM Test 1: List all available tools
+echo 🛠️  Test 1: List Available Tools
+echo --------------------------------
+echo {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}} | node build/index.js 2>nul
+echo.
+
+REM Test 2: List available resources
+echo 📚 Test 2: List Available Resources
+echo -----------------------------------
+echo {"jsonrpc":"2.0","id":2,"method":"resources/list","params":{}} | node build/index.js 2>nul
+echo.
+
+REM Test 3: Get design tokens - colors from tokens layer
+echo 🎨 Test 3: Get Design Tokens (Semantic Layer - Colors)
+echo -----------------------------------------------------
+echo {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_design_tokens","arguments":{"layer":"tokens","category":"colors"}}} | node build/index.js 2>nul
+echo.
+
+REM Test 4: Get design tokens - spacing from settings layer
+echo 📏 Test 4: Get Design Tokens (Settings Layer - Spacing)
+echo ------------------------------------------------------
+echo {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"get_design_tokens","arguments":{"layer":"settings","category":"spacing"}}} | node build/index.js 2>nul
+echo.
+
+REM Test 5: List available components
+echo 🧩 Test 5: List Available Components
+echo -----------------------------------
+echo {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"list_available_components","arguments":{}}} | node build/index.js 2>nul
+echo.
+
+REM Test 6: Get component guidelines for button
+echo 📋 Test 6: Get Component Guidelines (Button)
+echo -------------------------------------------
+echo {"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"get_component_guidelines","arguments":{"componentName":"button"}}} | node build/index.js 2>nul
+echo.
+
+REM Test 7: Generate a button component
+echo ⚡ Test 7: Generate Component (Primary Button)
+echo --------------------------------------------
+echo {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"generate_component","arguments":{"componentType":"button","variant":"primary","includeAccessibility":true}}} | node build/index.js 2>nul | head -n 20
+echo ... (truncated for brevity)
+echo.
+
+REM Test 8: Read design tokens resource
+echo 📖 Test 8: Read Design Tokens Resource
+echo -------------------------------------
+echo {"jsonrpc":"2.0","id":8,"method":"resources/read","params":{"uri":"design-system://tokens"}} | node build/index.js 2>nul
+echo.
+
+REM Test 9: Get typography tokens from both layers
+echo 🔤 Test 9: Get Typography Tokens (All Layers)
+echo --------------------------------------------
+echo {"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"get_design_tokens","arguments":{"category":"typography"}}} | node build/index.js 2>nul
+echo.
+
+REM Test 10: Generate a card component
+echo 🃏 Test 10: Generate Component (Elevated Card)
+echo --------------------------------------------
+echo {"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"generate_component","arguments":{"componentType":"card","variant":"elevated"}}} | node build/index.js 2>nul | head -n 15
+echo ... (truncated for brevity)
+echo.
+
+echo ✨ All tests completed!
+echo.
+echo 📝 Notes:
+echo - All responses are truncated for readability
+echo - Check API.md for complete response schemas
+echo - See README.md for detailed usage instructions
+pause
