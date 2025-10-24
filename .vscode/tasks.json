@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Get Design System Instructions",
+      "type": "shell",
+      "command": "echo",
+      "args": [
+        "'{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_usage_instructions\",\"arguments\":{\"format\":\"markdown\"}}}'",
+        "|",
+        "node",
+        "build/index.js"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new",
+        "showReuseMessage": true,
+        "clear": false
+      },
+      "problemMatcher": [],
+      "detail": "Get comprehensive usage instructions for the Macmillan Design System MCP Server"
+    },
+    {
+      "label": "List All Design Tokens",
+      "type": "shell", 
+      "command": "echo",
+      "args": [
+        "'{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_design_tokens\",\"arguments\":{\"layer\":\"all\",\"category\":\"all\"}}}'",
+        "|",
+        "node", 
+        "build/index.js"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Retrieve all design tokens from the Macmillan Design System"
+    },
+    {
+      "label": "List Available Components",
+      "type": "shell",
+      "command": "echo", 
+      "args": [
+        "'{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"list_available_components\",\"arguments\":{}}}'",
+        "|",
+        "node",
+        "build/index.js"
+      ],
+      "group": "build", 
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "List all available components in the design system"
+    },
+    {
+      "label": "Generate Button Component",
+      "type": "shell",
+      "command": "echo",
+      "args": [
+        "'{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"generate_component\",\"arguments\":{\"componentType\":\"button\",\"variant\":\"primary\",\"includeAccessibility\":true}}}'",
+        "|", 
+        "node",
+        "build/index.js"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always", 
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Generate a React button component with design system tokens"
+    },
+    {
+      "label": "Test All MCP Endpoints",
+      "type": "shell",
+      "command": "npm",
+      "args": ["test"],
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "detail": "Run comprehensive test of all MCP server endpoints"
+    }
+  ]
+}

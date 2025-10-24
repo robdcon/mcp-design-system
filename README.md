@@ -25,6 +25,24 @@ A Model Context Protocol (MCP) server that provides access to the Macmillan Desi
 
 3. **Configure your MCP client** (see [Client Configuration](#client-configuration))
 
+### ✨ Self-Discovery Feature
+
+**The server exposes its own documentation!** Any MCP client can immediately discover how to use it:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "get_usage_instructions",
+    "arguments": {"format": "markdown"}
+  }
+}
+```
+
+This means AI assistants can automatically learn how to use your design system without external documentation!
+
 ## 📡 Available Endpoints
 
 ### 🛠️ Tools (Interactive Functions)
@@ -123,6 +141,27 @@ Generate a React component with TypeScript interfaces and SCSS implementation us
 - `props` (optional): Additional props object
 - `includeAccessibility` (optional, default: true): Include ARIA attributes
 
+#### 5. `get_usage_instructions`
+Get comprehensive documentation and usage instructions for this MCP server.
+
+**Parameters:**
+- `format` (optional, default: "json"): Output format (`"json"` or `"markdown"`)
+
+**Example Request:**
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "get_usage_instructions",
+    "arguments": {
+      "format": "markdown"
+    }
+  }
+}
+```
+
 **Example Request:**
 ```json
 {
@@ -168,6 +207,21 @@ Complete component guidelines in JSON format.
   "method": "resources/read",
   "params": {
     "uri": "design-system://guidelines"
+  }
+}
+```
+
+#### 3. `design-system://documentation`
+Complete server documentation and usage instructions in JSON format.
+
+**Example Request:**
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "resources/read",
+  "params": {
+    "uri": "design-system://documentation"
   }
 }
 ```

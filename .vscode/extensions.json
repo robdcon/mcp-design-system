@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "saoudrizwan.claude-dev",
+    "automatalabs.copilot-mcp", 
+    "moonolgerdai.mcp-explorer",
+    "semanticworkbenchteam.mcp-server-vscode",
+    "nr-codetools.agentsmith",
+    "zebradev.mcp-server-runner"
+  ]
+}

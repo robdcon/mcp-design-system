@@ -80,6 +80,25 @@ echo '{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"generate_
 echo "... (truncated for brevity)"
 echo ""
 
+# Test 11: Get usage instructions (JSON format)
+echo "📖 Test 11: Get Usage Instructions (JSON)"
+echo "----------------------------------------"
+echo '{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"get_usage_instructions","arguments":{"format":"json"}}}' | node build/index.js 2>/dev/null | jq '.result.content[0].text | fromjson | {name, version, description, quickStart}' 2>/dev/null || echo "Response received (install jq for formatted output)"
+echo ""
+
+# Test 12: Get usage instructions (Markdown format)
+echo "📝 Test 12: Get Usage Instructions (Markdown)"
+echo "--------------------------------------------"
+echo '{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"get_usage_instructions","arguments":{"format":"markdown"}}}' | node build/index.js 2>/dev/null | head -n 20 || echo "Response received"
+echo "... (truncated for brevity)"
+echo ""
+
+# Test 13: Read documentation resource
+echo "📚 Test 13: Read Documentation Resource"
+echo "-------------------------------------"
+echo '{"jsonrpc":"2.0","id":13,"method":"resources/read","params":{"uri":"design-system://documentation"}}' | node build/index.js 2>/dev/null | jq '.result.contents[0] | {uri, mimeType}' 2>/dev/null || echo "Response received (install jq for formatted output)"
+echo ""
+
 echo "✨ All tests completed!"
 echo ""
 echo "📝 Notes:"

@@ -722,6 +722,168 @@ const AVAILABLE_COMPONENTS = [
   }
 ];
 
+// Server usage instructions and documentation
+const SERVER_DOCUMENTATION = {
+  name: "Macmillan Design System MCP Server",
+  version: "1.0.0",
+  description: "MCP server providing access to Macmillan Design System tokens, components, and guidelines following ITCSS architecture.",
+  
+  quickStart: {
+    description: "Get started with the Macmillan Design System MCP Server",
+    steps: [
+      "1. List available tools: Use tools/list method to see all capabilities",
+      "2. Get design tokens: Use get_design_tokens with layer='tokens' for semantic tokens or layer='settings' for primitives", 
+      "3. Explore components: Use list_available_components to see what's available",
+      "4. Get component guidelines: Use get_component_guidelines with componentName to learn usage patterns",
+      "5. Generate components: Use generate_component to create React components with TypeScript and SCSS"
+    ]
+  },
+
+  architecture: {
+    name: "ITCSS (Inverted Triangle CSS)",
+    description: "The design system follows ITCSS methodology with two main layers:",
+    layers: {
+      settings: {
+        description: "Primitive design tokens - raw values from SCSS variables",
+        examples: ["Brand colors (brand5, brand20, etc.)", "Spacing primitives (xs1-4, s1-4, m1-4, l1-4)", "Typography primitives (font families, sizes, weights)"]
+      },
+      tokens: {
+        description: "Semantic design tokens - mapped to CSS custom properties for use in components",
+        examples: ["Foreground colors (var(--mac-color-fg-*))", "Background colors (var(--mac-color-bg-*))", "Spacing tokens (var(--mac-spacing-*))"]
+      }
+    }
+  },
+
+  commonUseCases: [
+    {
+      task: "Get all color tokens",
+      method: "get_design_tokens", 
+      params: { layer: "tokens", category: "colors" },
+      description: "Retrieve semantic color tokens for component styling"
+    },
+    {
+      task: "Generate a button component",
+      method: "generate_component",
+      params: { componentType: "button", variant: "primary", includeAccessibility: true },
+      description: "Create a React button component with TypeScript interface and SCSS styles"
+    },
+    {
+      task: "Get typography guidelines", 
+      method: "get_component_guidelines",
+      params: { componentName: "heading" },
+      description: "Learn about heading hierarchy, font sizes, and usage rules"
+    },
+    {
+      task: "List all components",
+      method: "list_available_components",
+      params: {},
+      description: "See all available components with their variants and descriptions"
+    }
+  ],
+
+  availableTools: [
+    {
+      name: "get_design_tokens",
+      description: "Retrieve design tokens by layer (settings/tokens) and category (colors/spacing/etc.)",
+      parameters: ["layer (optional): settings|tokens|all", "category (optional): colors|spacing|typography|radius|shadows|borders|all"]
+    },
+    {
+      name: "get_component_guidelines", 
+      description: "Get comprehensive usage guidelines for a specific component",
+      parameters: ["componentName (required): button|card|input|heading|link"]
+    },
+    {
+      name: "list_available_components",
+      description: "List all components with variants, sizes, and descriptions",
+      parameters: ["None"]
+    },
+    {
+      name: "generate_component",
+      description: "Generate React component with TypeScript and SCSS using design tokens",
+      parameters: ["componentType (required)", "variant (optional)", "props (optional)", "includeAccessibility (optional, default: true)"]
+    },
+    {
+      name: "get_usage_instructions",
+      description: "Get comprehensive documentation and usage instructions for this MCP server",
+      parameters: ["None"]
+    }
+  ],
+
+  availableResources: [
+    {
+      uri: "design-system://tokens",
+      description: "Complete design system tokens (both layers) in JSON format"
+    },
+    {
+      uri: "design-system://guidelines", 
+      description: "Complete component guidelines in JSON format"
+    },
+    {
+      uri: "design-system://documentation",
+      description: "Complete server documentation including setup and usage instructions"
+    }
+  ],
+
+  clientSetup: {
+    description: "How to configure MCP clients to use this server",
+    claudeDesktop: {
+      configFile: "claude_desktop_config.json",
+      locations: {
+        windows: String.raw`%APPDATA%\Claude\claude_desktop_config.json`,
+        macos: "~/Library/Application Support/Claude/claude_desktop_config.json", 
+        linux: "~/.config/Claude/claude_desktop_config.json"
+      },
+      configuration: {
+        mcpServers: {
+          "macmillan-design-system": {
+            command: "node",
+            args: ["path/to/mcp-design-system/build/index.js"],
+            env: {}
+          }
+        }
+      }
+    }
+  },
+
+  examples: {
+    jsonRpcRequests: [
+      {
+        description: "List all available tools",
+        request: {
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/list",
+          params: {}
+        }
+      },
+      {
+        description: "Get semantic color tokens",
+        request: {
+          jsonrpc: "2.0", 
+          id: 1,
+          method: "tools/call",
+          params: {
+            name: "get_design_tokens",
+            arguments: { layer: "tokens", category: "colors" }
+          }
+        }
+      },
+      {
+        description: "Generate a primary button",
+        request: {
+          jsonrpc: "2.0",
+          id: 1, 
+          method: "tools/call",
+          params: {
+            name: "generate_component",
+            arguments: { componentType: "button", variant: "primary" }
+          }
+        }
+      }
+    ]
+  }
+};
+
 // Zod schemas for tool inputs
 const GetDesignTokensSchema = z.object({
   layer: z
@@ -743,6 +905,10 @@ const GenerateComponentSchema = z.object({
   variant: z.string().optional(),
   props: z.record(z.string(), z.any()).optional(),
   includeAccessibility: z.boolean().optional().default(true),
+});
+
+const GetUsageInstructionsSchema = z.object({
+  format: z.enum(["json", "markdown"]).optional().default("json"),
 });
 
 // Create MCP server
@@ -835,6 +1001,22 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             },
           },
           required: ["componentType"],
+        },
+      },
+      {
+        name: "get_usage_instructions",
+        description:
+          "Get comprehensive documentation and usage instructions for this MCP server, including setup, available tools, and examples",
+        inputSchema: {
+          type: "object",
+          properties: {
+            format: {
+              type: "string",
+              enum: ["json", "markdown"],
+              description: "Output format for the documentation",
+              default: "json",
+            },
+          },
         },
       },
     ],
@@ -1093,6 +1275,84 @@ ${guidelines.example.split('//')[0].trim()}
       };
     }
 
+    if (name === "get_usage_instructions") {
+      const { format } = GetUsageInstructionsSchema.parse(args);
+
+      if (format === "markdown") {
+        // Return markdown formatted documentation
+        const markdownDoc = `# ${SERVER_DOCUMENTATION.name}
+
+${SERVER_DOCUMENTATION.description}
+
+## Quick Start
+${SERVER_DOCUMENTATION.quickStart.description}
+
+${SERVER_DOCUMENTATION.quickStart.steps.map(step => `${step}`).join('\n')}
+
+## Architecture: ${SERVER_DOCUMENTATION.architecture.name}
+${SERVER_DOCUMENTATION.architecture.description}
+
+### Settings Layer
+${SERVER_DOCUMENTATION.architecture.layers.settings.description}
+- ${SERVER_DOCUMENTATION.architecture.layers.settings.examples.join('\n- ')}
+
+### Tokens Layer  
+${SERVER_DOCUMENTATION.architecture.layers.tokens.description}
+- ${SERVER_DOCUMENTATION.architecture.layers.tokens.examples.join('\n- ')}
+
+## Available Tools
+${SERVER_DOCUMENTATION.availableTools.map(tool => 
+  `### ${tool.name}\n${tool.description}\n**Parameters:** ${tool.parameters.join(', ')}`
+).join('\n\n')}
+
+## Available Resources
+${SERVER_DOCUMENTATION.availableResources.map(resource => 
+  `- **${resource.uri}**: ${resource.description}`
+).join('\n')}
+
+## Client Setup (Claude Desktop)
+Add this to your \`claude_desktop_config.json\`:
+\`\`\`json
+${JSON.stringify(SERVER_DOCUMENTATION.clientSetup.claudeDesktop.configuration, null, 2)}
+\`\`\`
+
+**Config locations:**
+- Windows: ${SERVER_DOCUMENTATION.clientSetup.claudeDesktop.locations.windows}
+- macOS: ${SERVER_DOCUMENTATION.clientSetup.claudeDesktop.locations.macos}
+- Linux: ${SERVER_DOCUMENTATION.clientSetup.claudeDesktop.locations.linux}
+
+## Common Use Cases
+${SERVER_DOCUMENTATION.commonUseCases.map(useCase => 
+  `### ${useCase.task}\n**Method:** \`${useCase.method}\`\n**Params:** \`${JSON.stringify(useCase.params)}\`\n${useCase.description}`
+).join('\n\n')}
+
+## Example JSON-RPC Requests
+${SERVER_DOCUMENTATION.examples.jsonRpcRequests.map(example => 
+  `### ${example.description}\n\`\`\`json\n${JSON.stringify(example.request, null, 2)}\n\`\`\``
+).join('\n\n')}
+        `;
+
+        return {
+          content: [
+            {
+              type: "text",
+              text: markdownDoc,
+            },
+          ],
+        };
+      }
+
+      // Default JSON format
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(SERVER_DOCUMENTATION, null, 2),
+          },
+        ],
+      };
+    }
+
     return {
       content: [
         {
@@ -1130,6 +1390,12 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => {
         mimeType: "application/json",
         description: "Guidelines for all components",
       },
+      {
+        uri: "design-system://documentation",
+        name: "Server Documentation",
+        mimeType: "application/json",
+        description: "Complete documentation and usage instructions for this MCP server",
+      },
     ],
   };
 });
@@ -1157,6 +1423,18 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
           uri,
           mimeType: "application/json",
           text: JSON.stringify(COMPONENT_GUIDELINES, null, 2),
+        },
+      ],
+    };
+  }
+
+  if (uri === "design-system://documentation") {
+    return {
+      contents: [
+        {
+          uri,
+          mimeType: "application/json",
+          text: JSON.stringify(SERVER_DOCUMENTATION, null, 2),
         },
       ],
     };

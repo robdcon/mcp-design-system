@@ -1,0 +1,29 @@
+{
+  "Get Design System Instructions": {
+    "prefix": "mcp-instructions",
+    "body": [
+      "// Get Macmillan Design System MCP Server Instructions",
+      "// Run this in terminal:",
+      "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_usage_instructions\",\"arguments\":{\"format\":\"markdown\"}}}' | node build/index.js"
+    ],
+    "description": "Quick command to get MCP server instructions"
+  },
+  "Get Design Tokens": {
+    "prefix": "mcp-tokens",
+    "body": [
+      "// Get all design tokens from Macmillan Design System",
+      "// Run this in terminal:", 
+      "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_design_tokens\",\"arguments\":{\"layer\":\"tokens\",\"category\":\"colors\"}}}' | node build/index.js"
+    ],
+    "description": "Quick command to get design tokens"
+  },
+  "Generate Component": {
+    "prefix": "mcp-generate",
+    "body": [
+      "// Generate component using Macmillan Design System",
+      "// Run this in terminal:",
+      "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"generate_component\",\"arguments\":{\"componentType\":\"${1:button}\",\"variant\":\"${2:primary}\"}}}' | node build/index.js"
+    ],
+    "description": "Quick command to generate design system components"
+  }
+}
